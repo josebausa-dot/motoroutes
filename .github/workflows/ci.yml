@@ -1,0 +1,43 @@
+# P2.5 (parte 3): lint, tipos y tests en cada push y pull request.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Solo lectura: el workflow no publica nada.
+permissions:
+  contents: read
+
+# Un push nuevo a la misma rama cancela la comprobación anterior que siga en marcha.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, tipos y tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v5
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v5
+        with:
+          # Node 24, como en local: los tests de rideStorage usan node:sqlite.
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias (npm ci)
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Comprobación de tipos
+        run: npm run typecheck
+
+      - name: Tests (Jest)
+        run: npm test

@@ -1,0 +1,105 @@
+{
+  "expo": {
+    "name": "MotoRoutes",
+    "slug": "motoroutes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      "./plugins/withoutBackgroundFetch",
+      "./plugins/withSentryAndroidEarlyInit",
+      "./plugins/withAndroidKeepRules",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": false,
+          "savePhotosPermission": false,
+          "granularPermissions": []
+        }
+      ],
+      "./plugins/withLocationFullAccuracyText",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "MotoRoutes utiliza tu ubicación para mostrar el mapa y grabar tus rutas en motocicleta.",
+          "locationAlwaysAndWhenInUsePermission": "MotoRoutes usa tu ubicación también con la pantalla bloqueada para seguir grabando la salida que has iniciado. Solo se usa mientras grabas una salida.",
+          "locationAlwaysPermission": "MotoRoutes usa tu ubicación también con la pantalla bloqueada para seguir grabando la salida que has iniciado. Solo se usa mientras grabas una salida.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "expo-font",
+      "expo-sqlite",
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://de.sentry.io/",
+          "note": "Organización y proyecto en SENTRY_ORG y SENTRY_PROJECT, y el token en SENTRY_AUTH_TOKEN (variables de entorno o de EAS, nunca en el código)."
+        }
+      ],
+      "expo-secure-store",
+      "expo-apple-authentication",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "MotoRoutes usa los sensores de movimiento del móvil para estimar la inclinación mientras grabas una salida."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
+      "expo-status-bar"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.joseabadon.motoroutes",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "MotoRoutes utiliza tu ubicación para mostrar el mapa y grabar tus rutas en motocicleta.",
+        "UIBackgroundModes": [
+          "location"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "usesAppleSignIn": true
+    },
+    "android": {
+      "package": "com.joseabadon.motoroutes",
+      "adaptiveIcon": {
+        "backgroundColor": "#000000",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.HIGH_SAMPLING_RATE_SENSORS"
+      ],
+      "blockedPermissions": [
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.ACTIVITY_RECOGNITION",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_EXACT_ALARM",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3f010b4f-2aea-46a9-bb69-fc377099a50e"
+      }
+    }
+  }
+}
